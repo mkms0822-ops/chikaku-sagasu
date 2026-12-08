@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>近くを探す｜緊急時の避難場所・病院・水・トイレ（DWA防災情報センター）</title>
+<meta name="description" content="いまいる場所から、災害の種類に合った指定緊急避難場所を近い順に表示。救急病院・AED・給水・トイレ・公衆電話なども探せます。全国対応。">
+<meta name="theme-color" content="#00693e">
+<link rel="canonical" href="https://mkms0822-ops.github.io/chikaku-sagasu/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="近くを探す｜緊急時の避難場所・病院・水・トイレ">
+<meta property="og:description" content="いまいる場所から、災害の種類に合った避難場所を近い順に表示。救急病院・AED・給水・トイレなども探せます。全国対応。">
+<meta property="og:url" content="https://mkms0822-ops.github.io/chikaku-sagasu/">
+<meta property="og:image" content="https://mkms0822-ops.github.io/chikaku-sagasu/icon-512.png">
+<link rel="icon" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f2f5f3;--card:#fff;--ink:#14211b;--sub:#4b5b53;--line:#cbd6d0;--green:#00693e;--on:#fff;--soft:#e2f1e9;--red:#b3131f;--redsoft:#fdeaea;--warn:#fff3cf;--warnink:#553c00;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1411;--card:#15201b;--ink:#eef5f1;--sub:#afc0b7;--line:#33463d;--green:#6fdba6;--on:#06251a;--soft:#173528;--red:#ff9a9a;--redsoft:#3a1719;--warn:#3a2f10;--warnink:#ffe5a1;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Yu Gothic UI",Meiryo,system-ui,sans-serif}
+a{color:var(--green)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.w{max-width:760px;margin:0 auto;padding:0 14px}
+header{background:#00693e;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px}
+h1{margin:0;font-size:22px;line-height:1.4}
+header p{margin:2px 0 0;font-size:14px}
+.calls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.calls a{background:#b3131f;color:#fff;text-decoration:none;text-align:center;border-radius:10px;padding:9px 4px;font-size:13px;line-height:1.4}
+.calls b{display:block;font-size:25px;line-height:1.2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 14px}
+h2{font-size:18px;margin:0 0 6px;line-height:1.5}
+p{margin:0 0 8px}
+.s{font-size:14px;color:var(--sub)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.b{border:1px solid var(--green);background:var(--card);color:var(--green);border-radius:9px;padding:9px 14px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.b.p{background:var(--green);color:var(--on)}
+li .b{flex:none}
+#ll{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0 8px}
+form{display:flex;gap:8px;margin-top:12px}
+form .b{flex:none}
+input{flex:1;min-width:0;border:1px solid var(--sub);border-radius:9px;background:var(--card);padding:9px 12px;min-height:44px}
+#cand{display:grid;gap:6px;margin-top:8px}
+#cand .b{width:100%;text-align:left}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+@media(max-width:480px){.types{grid-template-columns:repeat(2,1fr)}}
+.types button{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 4px;min-height:54px;font-weight:700;font-size:15px;line-height:1.35;cursor:pointer}
+.types button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on)}
+.warn{background:var(--warn);color:var(--warnink);border-radius:9px;padding:10px 12px;font-size:14.5px;margin:8px 0}
+.alert{background:var(--redsoft);color:var(--red);border-radius:9px;padding:10px 12px;font-weight:700;margin:8px 0}
+ol{list-style:none;margin:8px 0;padding:0}
+ol li{border-top:1px solid var(--line);padding:11px 0;display:flex;gap:10px;align-items:center}
+ol li div{flex:1;min-width:0;overflow-wrap:anywhere}
+ol b{display:block;line-height:1.45}
+ol .d{color:var(--green);font-weight:700}
+.tags{font-size:13px;color:var(--sub);display:block}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media(max-width:560px){.items{grid-template-columns:1fr}}
+.it{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);min-height:56px}
+.it:hover{border-color:var(--green)}
+.it i{font-style:normal;font-size:22px;flex:none}
+.it b{display:block;line-height:1.4}
+.it small{display:block;font-size:13px;line-height:1.5;color:var(--sub)}
+.of{display:inline-block;font-size:11.5px;font-weight:700;background:var(--soft);color:var(--green);border-radius:4px;padding:0 6px;margin-left:5px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:2px 0 14px}
+nav a{background:var(--soft);color:var(--green);border-radius:20px;padding:8px 13px;font-size:14px;font-weight:700;text-decoration:none}
+footer{font-size:13.5px;color:var(--sub);padding:6px 0 40px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>📍 近くを探す</h1><p>緊急時に助けになる場所を、いまいる場所から（全国対応）</p></div></header>
+<main class="w">
+<div class="calls">
+<a href="tel:119"><b>119</b>火事・救急</a><a href="tel:110"><b>110</b>事件・事故</a><a href="tel:118"><b>118</b>海の事故</a>
+</div>
+
+<section class="card">
+<h2 id="locT">いまいる場所</h2>
+<p id="st" role="status">現在地を確認しています…</p>
+<div id="ll" hidden></div>
+<div class="row"><button class="b p" id="re" type="button">現在地を取得</button><button class="b" id="share" type="button" hidden>場所を家族に送る</button><a class="b" id="here" target="_blank" rel="noopener" hidden>地図で見る</a></div>
+<p class="s" id="tip" style="margin-top:8px" hidden>119番・110番で場所を説明できないときは、この緯度・経度を読み上げてください。</p>
+<form id="f"><input id="q" type="search" aria-label="住所・地名で探す" placeholder="住所・地名で探す" autocomplete="off"><button class="b" type="submit">探す</button></form>
+<div id="cand" role="status"></div>
+</section>
+
+<section class="card" id="hinan">
+<h2>🏃 避難場所を近い順に表示</h2>
+<p>避難場所は災害ごとに違います。<b>いま心配な災害</b>を選んでください。</p>
+<div class="types" id="types"></div>
+<div id="res" aria-live="polite"></div>
+<div class="row"><a class="b" id="haz" target="_blank" rel="noopener">ハザードマップ</a><a class="b" href="https://crisis.yahoo.co.jp/evacuation/" target="_blank" rel="noopener">避難所の開設情報（Yahoo!）</a></div>
+</section>
+
+<nav id="nav" aria-label="探したいもの"></nav>
+<div id="groups"></div>
+
+<footer>
+<p><b>地図に載っていても、使えるとは限りません。</b>災害時は閉鎖・休業・被災していることがあります。避難所や給水の開設状況は、市区町村の発表を確認してください。</p>
+<p>「公式」の印があるボタンは、国や運営団体のページを開きます。電話以外のほかのボタンは、Googleマップの検索結果を開きます。</p>
+<p><b>指定緊急避難場所</b>は、命を守るために緊急に逃げる場所で、市町村長が災害の種類ごとに指定しています。危険がなくなるまで滞在する<b>指定避難所</b>とは別のものです。</p>
+<p>避難場所の出典：<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="_blank" rel="noopener">国土地理院「指定緊急避難場所データ」</a>を加工して作成。各市町村が登録した情報で、最新でない場合や、載っていない場所があります。最新の詳しい状況は、必ずその市町村に確認してください（<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho-menseki.html" target="_blank" rel="noopener">利用上の注意</a>）。</p>
+<p>位置情報は当サイトでは保存・収集しません。避難場所の表示と地名検索では国土地理院に、地図を開くときはGoogle等に、必要な情報が送られます。一度表示した地域の避難場所データは端末に保存し、通信できないときに使います。</p>
+<p>運営：<a href="https://bousai0111.info/">DWA防災情報センター</a></p>
+</footer>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var P=null, type=0, job=0, locJob=0; // P={lat,lng,gps,name,acc}
+
+var T=[[5,'🌊','津波'],[4,'🏚️','地震'],[1,'🌧️','洪水'],[2,'⛰️','土砂災害'],[3,'🌀','高潮'],[7,'💧','内水氾濫'],[6,'🔥','大規模火災'],[8,'🌋','火山']];
+var NOTE={
+ 5:'海や川の近くで揺れを感じたら、一覧を見るより先に高い所へ。警報が解除されるまで戻らないでください。',
+ 4:'海の近くにいるときは「津波」を選んでください。移動中は、建物の倒壊や落下物、火災に注意してください。',
+ 1:'すでに水が出ているときは、無理に移動せず、近くの頑丈な建物の高い階へ。',
+ 2:'外へ出るのが危険なときは、頑丈な建物の上の階で、崖や沢から離れた部屋へ。',
+ 3:'暴風の中の移動は危険です。風が強まる前に、海や川から離れてください。',
+ 7:'地下や道路のくぼみ（アンダーパス）には近づかないでください。',
+ 6:'煙を避け、風上へ逃げてください。',
+ 8:'火口や谷筋から離れ、噴石は頑丈な建物でしのいでください。火口のほうにある避難場所へは向かわないでください。自治体の避難指示に従ってください。'};
+
+/* q=Googleマップ検索 / u=公式ページ / t=電話 */
+var NAVI='https://www.iryou.teikyouseido.mhlw.go.jp/znk-web/juminkanja/';
+var G=[
+['kega','🚑 けが・急病',[
+ ['🏥','救急病院','命に関わるときは119番へ',{q:'救急病院'}],
+ ['🫀','AED','全国AEDマップ（日本救急医療財団）',{u:'https://www.qqzaidanmap.jp/'}],
+ ['🩺','いま診療中の病院','医療情報ネット（厚生労働省）',{u:NAVI+'S2320/initialize'}],
+ ['💊','開いている薬局','医療情報ネット（厚生労働省）',{u:NAVI+'S2330/initialize'}],
+ ['📞','#7119 救急車を呼ぶか迷ったら','つながらない地域があります',{t:'#7119'}],
+ ['📞','#8000 子どもの急な病気','主に夜間・休日。時間は地域で違います',{t:'#8000'}]]],
+['tasuke','🆘 助けを求める・連絡する',[
+ ['🚓','交番・警察署','身の危険を感じたら110番へ',{q:'交番 警察署'}],
+ ['🚒','消防署','火災・救助は119番へ',{q:'消防署'}],
+ ['🏛️','市役所・町村役場','避難・給水・支援の窓口',{q:'市役所 役場'}],
+ ['🏪','コンビニ','明るく人がいる駆け込み先に',{q:'コンビニ'}],
+ ['☎️','公衆電話（東日本）','NTT東日本の設置場所検索',{u:'https://publictelephone.ntt-east.co.jp/ptd/map/'}],
+ ['☎️','公衆電話（西日本）','NTT西日本の設置場所検索',{u:'https://www.ntt-west.co.jp/ptd/map/'}],
+ ['📞','171 災害用伝言ダイヤル','大きな災害時に、声で安否を残せます',{t:'171'}],
+ ['💬','災害用伝言板 web171','文字で安否を残せます',{u:'https://www.web171.jp/'}]]],
+['mizu','💧 水・トイレ・食べ物',[
+ ['🚰','給水拠点','開設場所は市区町村・水道局の発表を確認',{q:'災害時給水拠点'}],
+ ['🚻','公衆トイレ','断水中は使えないことがあります',{q:'公衆トイレ'}],
+ ['🛒','スーパー','水・食料',{q:'スーパーマーケット'}],
+ ['🧴','ドラッグストア','衛生用品・おむつ・食料',{q:'ドラッグストア'}],
+ ['🔧','ホームセンター','電池・ブルーシート・携帯トイレ',{q:'ホームセンター'}],
+ ['🛣️','道の駅','休憩・トイレ。防災拠点になる所もあります',{q:'道の駅'}]]],
+['denki','🔋 電気・燃料・通信',[
+ ['🔌','スマホの充電スポット','停電中は使えないことがあります',{q:'携帯 充電スポット'}],
+ ['📱','携帯ショップ','災害時に充電を提供する店があります',{q:'携帯ショップ'}],
+ ['⛽','ガソリンスタンド','停電や在庫切れに注意',{q:'ガソリンスタンド'}],
+ ['📶','無料Wi-Fi「00000JAPAN」','災害時に開放。安全のため、パスワードやカード番号は入力しない',{u:'https://www.00000japan.jp/'}]]],
+['kitaku','🚶 帰れない・寒い・暑い',[
+ ['🏢','帰宅困難者の一時滞在施設','開設は自治体の発表を確認',{q:'帰宅困難者 一時滞在施設'}],
+ ['🚉','駅','運行情報・係員',{q:'駅'}],
+ ['🏨','宿泊施設','空きは電話で確認',{q:'ホテル 旅館'}],
+ ['🏫','公民館・コミュニティセンター','寒さ・暑さをしのぐ',{q:'公民館 コミュニティセンター'}],
+ ['🏬','大型商業施設','寒さ・暑さをしのぐ',{q:'ショッピングモール'}],
+ ['❄️','クーリングシェルター','夏の暑さを避ける施設の全国地図',{u:'https://www.erca.go.jp/heatstroke/shonetsu/'}]]],
+['hairyo','🤝 高齢・障がい・妊婦・乳幼児',[
+ ['🏠','福祉避難所','直接行けない所があります。先に市区町村へ確認',{q:'福祉避難所'}],
+ ['🩸','人工透析のできる病院','まず、かかりつけの施設に連絡',{q:'人工透析 病院'}],
+ ['🤰','産婦人科','受け入れは電話で確認',{q:'産婦人科 病院'}],
+ ['🧒','小児科','受け入れは電話で確認',{q:'小児科'}],
+ ['♿','バリアフリートイレ','車いす・オストメイト対応は現地で確認',{q:'バリアフリートイレ'}],
+ ['🍼','授乳室・おむつ替え','',{q:'授乳室'}]]],
+['pet','🐾 ペット',[
+ ['🏥','動物病院','受け入れは電話で確認',{q:'動物病院'}],
+ ['🌙','夜間・救急の動物病院','受け入れは電話で確認',{q:'夜間 救急 動物病院'}],
+ ['🐕','動物愛護センター','迷子・保護の相談。ない地域は保健所へ',{q:'動物愛護センター'}]]],
+['seikatsu','♨️ 避難生活',[
+ ['♨️','銭湯・入浴施設','',{q:'銭湯'}],
+ ['🧺','コインランドリー','',{q:'コインランドリー'}],
+ ['🏧','ATM・銀行','停電中は使えないことがあります',{q:'ATM'}]]]
+];
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function href(x){
+ if(x.u) return x.u;
+ if(x.t) return 'tel:'+x.t.replace('#','%23');
+ return 'https://www.google.com/maps/search/'+encodeURIComponent(x.q)+(P?'/@'+P.lat+','+P.lng+',15z':'');
+}
+function draw(){
+ $('groups').innerHTML=G.map(function(g){
+  return '<section class="card" id="'+g[0]+'"><h2>'+g[1]+'</h2><div class="items">'+g[2].map(function(i){
+   return '<a class="it" href="'+esc(href(i[3]))+'"'+(i[3].t?'':' target="_blank" rel="noopener"')+'><i aria-hidden="true">'+i[0]+'</i><span><b>'+i[1]+(i[3].u?'<span class="of">公式</span>':'')+'</b>'+(i[2]?'<small>'+i[2]+'</small>':'')+'</span></a>';
+  }).join('')+'</div></section>';
+ }).join('');
+ $('haz').href=P?'https://disaportal.gsi.go.jp/maps/index.html?ll='+P.lat+','+P.lng+'&z=15':'https://disaportal.gsi.go.jp/';
+}
+$('nav').innerHTML=G.map(function(g){return '<a href="#'+g[0]+'">'+g[1]+'</a>'}).join('');
+$('types').innerHTML=T.map(function(t){return '<button type="button" data-t="'+t[0]+'" aria-pressed="false">'+t[1]+' '+t[2]+'</button>'}).join('');
+$('types').onclick=function(e){
+ var b=e.target.closest('button'); if(!b) return;
+ type=+b.dataset.t;
+ [].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b)});
+ find();
+};
+
+/* ---- 場所 ---- */
+function setPos(p){
+ P=p;
+ $('locT').textContent=p.gps?'いまいる場所':'指定した場所';
+ $('ll').innerHTML='北緯 '+p.lat+'<br>東経 '+p.lng;
+ $('ll').hidden=$('tip').hidden=!p.gps;
+ $('share').hidden=$('here').hidden=false;
+ $('share').textContent=p.gps?'場所を家族に送る':'この場所を送る';
+ $('here').href='https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng;
+ $('re').textContent=p.gps?'取り直す':'現在地に戻す';
+ $('re').classList.remove('p');
+ $('st').innerHTML=p.gps?(p.acc>1000?'<b>位置が大きくずれている可能性があります（誤差 約'+(p.acc/1000).toFixed(1)+'km）。</b>屋外で取り直すか、住所で探してください。':'現在地を取得しました（誤差 約'+p.acc+'m）。')
+  :'<b>'+esc(p.name)+'</b> の周辺を探します。現在地ではありません。';
+ draw(); if(type) find();
+}
+function locate(){
+ var my=++locJob;
+ $('cand').innerHTML='';
+ if(!navigator.geolocation){$('st').textContent='この端末では現在地を取得できません。下の欄に住所・地名を入れてください。';return}
+ $('st').textContent='現在地を確認しています…（確認が出たら「許可」を押してください）';
+ navigator.geolocation.getCurrentPosition(function(r){
+  if(my!==locJob) return;
+  setPos({lat:+r.coords.latitude.toFixed(6),lng:+r.coords.longitude.toFixed(6),acc:Math.round(r.coords.accuracy||0),gps:true});
+ },function(e){
+  if(my!==locJob) return;
+  $('st').textContent=(e.code===1?'位置情報が許可されていません。':'現在地を取得できませんでした。')+(P?'表示は、前に取得・指定した場所のままです。':'下の欄に住所・地名を入れて探せます。');
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+}
+$('re').onclick=locate;
+$('share').onclick=function(){
+ var b=this,t=(P.gps?'いまここにいます':P.name)+'\n緯度 '+P.lat+' 経度 '+P.lng+'\nhttps://www.google.com/maps/search/?api=1&query='+P.lat+','+P.lng;
+ if(navigator.share){navigator.share({text:t}).catch(function(){});return}
+ var fail=function(){window.prompt('コピーして送ってください',t)};
+ if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent='コピーしました';setTimeout(function(){b.textContent=o},2000)},fail); else fail();
+};
+function get(u,ms){
+ var c=new AbortController(),k=setTimeout(function(){c.abort()},ms);
+ return fetch(u,{signal:c.signal,cache:'no-cache'}).then(function(r){
+  if(r.status===404) return null;
+  if(!r.ok) throw Error(r.status);
+  return r.text();
+ }).finally(function(){clearTimeout(k)});
+}
+var sj=0;
+$('f').onsubmit=function(e){
+ e.preventDefault();
+ var q=$('q').value.trim(),my=++sj; if(!q) return;
+ $('cand').textContent='探しています…';
+ get('https://msearch.gsi.go.jp/address-search/AddressSearch?q='+encodeURIComponent(q),15000).then(function(t){
+  if(my!==sj) return;
+  var a=JSON.parse(t||'[]').slice(0,8);
+  if(!a.length){$('cand').textContent='見つかりませんでした。市区町村名から入れてみてください。';return}
+  $('cand').innerHTML='<span class="s">場所を選んでください</span>';
+  a.forEach(function(x){
+   var b=document.createElement('button');b.type='button';b.className='b';b.textContent=x.properties.title;
+   b.onclick=function(){locJob++;$('cand').innerHTML='';setPos({lat:+x.geometry.coordinates[1].toFixed(6),lng:+x.geometry.coordinates[0].toFixed(6),name:x.properties.title})};
+   $('cand').appendChild(b);
+  });
+ }).catch(function(){if(my===sj) $('cand').textContent='通信できませんでした。もう一度お試しください。'});
+};
+
+/* ---- 避難場所（国土地理院 skhb01〜08、ズーム10のタイル） ---- */
+var N=1024, mem={};
+// これより遠い場所は出さない（海や火口のほうへ案内しないため）
+function maxD(k){return k===8?2000:5000}
+function tx(lng){return (lng+180)/360*N}
+function ty(lat){var r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*N}
+function lngOf(x){return x/N*360-180}
+function latOf(y){return Math.atan(Math.sinh(Math.PI*(1-2*y/N)))*180/Math.PI}
+function dist(a,b,c,d){var r=Math.PI/180,s=Math.sin((c-a)*r/2),t=Math.sin((d-b)*r/2);return 12742000*Math.asin(Math.sqrt(s*s+Math.cos(a*r)*Math.cos(c*r)*t*t))}
+function tile(k,x,y){
+ var u='https://cyberjapandata.gsi.go.jp/xyz/skhb0'+k+'/10/'+x+'/'+y+'.geojson';
+ if(mem[u]) return Promise.resolve(mem[u]);
+ var C=window.caches?caches.open('chikaku-data').catch(function(){return null}):Promise.resolve(null);
+ return get(u,25000).then(function(t){
+  var o={f:t?JSON.parse(t).features:[]}; mem[u]=o;
+  C.then(function(c){if(c) return c.put(u,new Response(t||'{"features":[]}',{headers:{'x-saved':String(Date.now())}}))}).catch(function(){});
+  return o;
+ }).catch(function(e){
+  return C.then(function(c){return c&&c.match(u)}).then(function(r){
+   if(!r) throw e;
+   return r.text().then(function(t){return {f:JSON.parse(t).features,old:+r.headers.get('x-saved')}});
+  });
+ });
+}
+function find(){
+ var my=++job,k=type,p=P,name=T.filter(function(t){return t[0]===k})[0][2];
+ var head='<div class="'+(k===5?'alert':'warn')+'">'+NOTE[k]+'</div>';
+ if(!p){$('res').innerHTML=head+'<p>現在地を取得するか、上の欄で住所・地名を探すと、近い順に表示します。</p>';return}
+ $('res').innerHTML=head+'<p>避難場所を調べています…</p>';
+ var X=Math.floor(tx(p.lng)),Y=Math.floor(ty(p.lat)),all=[],seen={},fail=0,old=0;
+ function bad(){fail++}
+ function add(o){
+  if(o.old) old=old?Math.min(old,o.old):o.old;
+  o.f.forEach(function(f){
+   var c=f.geometry.coordinates,q=f.properties,id=q.name+c;
+   if(seen[id]) return; seen[id]=1;
+   all.push({d:dist(p.lat,p.lng,c[1],c[0]),lat:c[1],lng:c[0],q:q});
+  });
+  all.sort(function(a,b){return a.d-b.d});
+ }
+ tile(k,X,Y).then(add).catch(bad).then(function(){
+  if(my!==job) return;
+  // 隣のタイルは、8番目の候補より近い場所があり得るときだけ読む
+  var lim=Math.min(all.length>=8?all[7].d:Infinity,maxD(k)),js=[];
+  for(var i=-1;i<2;i++)for(var j=-1;j<2;j++){
+   if(!i&&!j) continue;
+   var x=X+i,y=Y+j;
+   var nl=Math.min(Math.max(p.lng,lngOf(x)),lngOf(x+1)),na=Math.max(Math.min(p.lat,latOf(y)),latOf(y+1));
+   if(dist(p.lat,p.lng,na,nl)<lim) js.push(tile(k,x,y).then(add).catch(bad));
+  }
+  return Promise.all(js);
+ }).then(function(){
+  if(my!==job) return;
+  var h=head,km=maxD(k)/1000,top=all.filter(function(r){return r.d<=km*1000}).slice(0,8);
+  if(fail) h+='<div class="alert">通信できず、'+(top.length?'一部のデータを表示できていません。もっと近い避難場所があるかもしれません。':'避難場所を表示できませんでした。')+' <button class="b" type="button" id="retry">もう一度</button></div>';
+  if(old) h+='<div class="warn">通信できないため、'+new Date(old).toLocaleDateString('ja-JP')+'に端末へ保存したデータを表示しています。</div>';
+  if(top.length){
+   h+='<p><b>「'+name+'」に対応する指定緊急避難場所</b><br><span class="s">'+(p.gps?'現在地':esc(p.name))+'からの直線距離です。川や崖で遠回りになることがあります。</span></p>';
+   h+='<ol>'+top.map(function(r){
+    var tg=T.filter(function(t){return t[0]===k||r.q['disaster'+t[0]]==1}).map(function(t){return t[2]}).join('・');
+    return '<li><div><b>'+esc(r.q.name)+'</b><span class="d">'+(r.d<1000?Math.max(10,Math.round(r.d/10)*10)+'m':(r.d/1000).toFixed(1)+'km')+'</span> <span class="s">'+esc(r.q.address)+'</span>'+(r.q.remarks?'<span class="tags">備考：'+esc(r.q.remarks)+'</span>':'')+'<span class="tags">対応：'+tg+'</span></div><a class="b p" target="_blank" rel="noopener" aria-label="'+esc(r.q.name)+'への道順" href="https://www.google.com/maps/dir/?api=1&amp;destination='+r.lat+','+r.lng+(p.gps?'':'&amp;origin='+p.lat+','+p.lng)+'&amp;travelmode=walking">道順</a></li>';
+   }).join('')+'</ol><p class="s">道順の地図は、浸水・火災・通行止めを避けるとは限りません。周りの状況を見て進んでください。</p>';
+  } else if(!fail) h+='<p><b>'+km+'km以内に「'+name+'」の避難場所の登録がありません。</b>安全という意味ではありません。想定がない地域か、データが未登録の可能性があります。ハザードマップと市区町村の案内を確認してください。</p>';
+  $('res').innerHTML=h;
+  if($('retry')) $('retry').onclick=find;
+ }).catch(function(){if(my===job) $('res').innerHTML=head+'<div class="alert">避難場所を表示できませんでした。ハザードマップで確認してください。</div>'});
+}
+
+draw(); locate();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
